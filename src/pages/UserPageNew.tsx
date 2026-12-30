@@ -1,20 +1,23 @@
-import axios from 'axios';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
+import useFetch from '../hooks/useFetch';
 import type { User } from '../types/User';
 import MyButton from '../ui/button/MyButton';
 import { UserGrid } from '../ui/user/UserGrid';
 import { userGridWithSearch } from '../ui/user/userGridWithSearch';
-import useFetch from '../hooks/useFetch';
 
 //const USERS_URL = 'https://jsonplaceholder.typicode.com/users';
-const BASE_URL = 'https://jsonplaceholder.typicode.com';
+//const BASE_URL = 'https://jsonplaceholder.typicode.com';
 
 // High Order Level Component
 // HOC component dışında bir kere çağrılır. Render içinde çağrılsaydı her renderda yeni component oluşur, arama state'i sıfırlanırdı.
 const UserGridWithSearch = userGridWithSearch(UserGrid);
 
 function UserPageNew() {
-	const { data, loading, error } = useFetch<User[]>(BASE_URL, 'users', 500);
+	const { data, loading, error } = useFetch<User[]>(
+		import.meta.env.PUBLIC_API_BASE_URL,
+		'users',
+		500,
+	);
 
 	// UserGrid yeniden render aldırmayan bir state tanımı yapalım
 	const [random, setRandom] = useState<number>(0);
